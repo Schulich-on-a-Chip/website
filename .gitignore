@@ -3,3 +3,5 @@ dist/
 _site/
 .DS_Store
 *.local
+_site/
+.pages-build/
