@@ -56,6 +56,8 @@ Every push to `master` builds and deploys the site to GitHub Pages through
 Run `npm run build:pages` to verify the deployment build locally; `_site/`
 contains the public assets, compiled browser scripts, and directory indexes
 for extensionless page URLs. GitHub Pages serves the site at schulichonachip.ca.
+The packaging step adds a content hash (`?v=`) to every CSS and JS URL, so the
+CDN in front of Pages never serves stylesheets from an older deploy.
 
 ## Formatting
 
