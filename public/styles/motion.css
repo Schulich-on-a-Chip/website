@@ -1,6 +1,12 @@
 /* Restrained changes in tint and pressure keep the material visually stable. */
 .primary-nav,
 .contact-dock,
+.sponsor {
+  transition:
+    translate 220ms var(--glass-ease),
+    box-shadow 220ms ease;
+}
+
 .button,
 .text-button,
 .dock-support,
@@ -54,6 +60,10 @@
   .member:hover .portrait {
     filter: saturate(1);
     transform: translateY(-2px);
+  }
+  .sponsor:hover {
+    translate: 0 -3px;
+    box-shadow: 0 22px 48px #00000033;
   }
 }
 

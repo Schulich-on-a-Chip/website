@@ -215,33 +215,43 @@ const pages = {
   `,
   support: /* HTML */ `
     ${heading(copy.support.title, copy.support.subtitle)}
-    <section class="sponsors">
-      ${copy.support.sponsors
-        .map(
-          (s) => /* HTML */ `
-            <article class="sponsor">
-              <div class="sponsor-image">
-                <img
-                  src="/${escapeHtml(s.image)}"
-                  alt="${escapeHtml(s.name)}"
-                />
-              </div>
-              <div class="sponsor-content">
-                <h2>${escapeHtml(s.name)}</h2>
-                <a
-                  class="button sponsor-link"
-                  href="${escapeHtml(s.url)}"
-                  aria-label="Visit ${escapeHtml(s.name)} website"
-                >
-                  Visit website
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          `,
-        )
-        .join("")}
-    </section>
+    ${copy.support.tiers
+      .map(
+        (tier) => /* HTML */ `
+          <section
+            class="sponsor-tier"
+            data-tier="${escapeHtml(tier.name.toLowerCase())}"
+            aria-label="${escapeHtml(tier.name)} sponsors"
+          >
+            <p class="eyebrow tier-label">${escapeHtml(tier.name)}</p>
+            <div class="sponsors">
+              ${tier.sponsors
+                .map(
+                  (s) => /* HTML */ `
+                    <a
+                      class="sponsor"
+                      href="${escapeHtml(s.url)}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <img
+                        src="/${escapeHtml(s.image)}"
+                        alt="${s.showName ? "" : escapeHtml(s.name)}"
+                      />
+                      ${
+                        s.showName
+                          ? `<span class="sponsor-name">${escapeHtml(s.name)}</span>`
+                          : ""
+                      }
+                    </a>
+                  `,
+                )
+                .join("")}
+            </div>
+          </section>
+        `,
+      )
+      .join("")}
     <section id="become-a-sponsor" class="support-contact reading">
       <p class="eyebrow">${escapeHtml(copy.support.ctaLabel)}</p>
       <h2>${escapeHtml(copy.support.ctaHeading)}</h2>

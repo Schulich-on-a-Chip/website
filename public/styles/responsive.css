@@ -43,9 +43,6 @@
   .sponsors {
     gap: 20px;
   }
-  .sponsor-content {
-    padding: 24px;
-  }
   .home-hero {
     padding-top: 22vh;
   }
@@ -209,20 +206,29 @@
   .event-photo {
     height: 260px;
   }
+  .sponsor-tier {
+    margin-bottom: 48px;
+  }
   .sponsors {
     grid-template-columns: 1fr;
-    gap: 24px;
-    margin-bottom: 65px;
+    gap: 20px;
   }
-  .sponsor-image {
+  .sponsor {
     height: 180px;
     padding: 28px;
   }
   .sponsor img {
     max-width: min(100%, 270px);
   }
-  .sponsor-content {
-    gap: 20px;
+  .sponsor-tier[data-tier="gold"] .sponsors {
+    grid-template-columns: minmax(0, 78%);
+  }
+  .sponsor-tier[data-tier="gold"] .sponsor {
+    height: 130px;
+    padding: 26px 52px;
+  }
+  .sponsor-tier + .support-contact {
+    margin-top: 65px;
   }
   .support-contact {
     padding: 38px 0 60px;

@@ -38,16 +38,32 @@ All displayed text is sourced from the JSON block below. Existing wording is pre
   "support": {
     "title": "Meet Our Sponsors",
     "subtitle": "Get to know the organizations that support us",
-    "sponsors": [
+    "tiers": [
       {
-        "name": "Schulich School of Engineering",
-        "url": "https://schulich.ucalgary.ca/",
-        "image": "images/schulich-logo.png.avif"
+        "name": "Platinum",
+        "sponsors": [
+          {
+            "name": "Schulich School of Engineering",
+            "url": "https://schulich.ucalgary.ca/",
+            "image": "images/schulich-logo.png.avif"
+          },
+          {
+            "name": "MicroAlchemy",
+            "url": "https://microalchemy.xyz/",
+            "image": "images/micro-alchemy-logo.svg",
+            "showName": true
+          }
+        ]
       },
       {
-        "name": "Micro Alchemy",
-        "url": "https://microalchemy.xyz/",
-        "image": "images/micro-alchemy-logo.svg"
+        "name": "Gold",
+        "sponsors": [
+          {
+            "name": "AMD",
+            "url": "https://www.amd.com/",
+            "image": "images/amd-logo.svg"
+          }
+        ]
       }
     ],
     "ctaLabel": "Become a Sponsor",
